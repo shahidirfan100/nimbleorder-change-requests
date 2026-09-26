@@ -1,0 +1,133 @@
+.ocrw-admin {
+	--ocrw-ink: #1d2327;
+	--ocrw-muted: #50575e;
+	--ocrw-line: #c3c4c7;
+	--ocrw-surface: #fff;
+	--ocrw-soft: #f6f7f7;
+	--ocrw-accent: #135e96;
+}
+
+.ocrw-admin .ocrw-intro {
+	max-width: 760px;
+	color: var(--ocrw-muted);
+	font-size: 14px;
+}
+
+.ocrw-admin .ocrw-settings-note {
+	max-width: 860px;
+	padding: 12px 16px;
+	border-left: 4px solid var(--ocrw-accent);
+	background: var(--ocrw-soft);
+}
+
+.ocrw-admin .nav-tab-wrapper {
+	margin: 18px 0 16px;
+}
+
+.ocrw-admin .ocrw-queue th,
+.ocrw-admin .ocrw-queue td {
+	vertical-align: middle;
+}
+
+.ocrw-detail-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(230px, 1fr);
+	gap: 20px;
+	margin-top: 18px;
+	align-items: start;
+}
+
+.ocrw-detail-main,
+.ocrw-detail-side {
+	min-width: 0;
+	padding: 16px;
+	border: 1px solid var(--ocrw-line);
+	background: var(--ocrw-surface);
+}
+
+.ocrw-detail-main h2 {
+	margin-top: 0;
+}
+
+.ocrw-order-summary {
+	line-height: 1.8;
+}
+
+.ocrw-diff-table th,
+.ocrw-diff-table td {
+	vertical-align: top;
+	word-break: break-word;
+}
+
+.ocrw-diff-table th[scope="row"] {
+	width: 22%;
+}
+
+.ocrw-customer-note {
+	max-width: 780px;
+	padding: 12px;
+	border-left: 3px solid var(--ocrw-line);
+	background: var(--ocrw-soft);
+}
+
+.ocrw-decision-form textarea {
+	margin-top: 8px;
+}
+
+.ocrw-decision-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.ocrw-detail-side dl {
+	display: grid;
+	grid-template-columns: minmax(95px, 0.8fr) minmax(0, 1.4fr);
+	gap: 8px 12px;
+}
+
+.ocrw-detail-side dt {
+	font-weight: 600;
+}
+
+.ocrw-detail-side dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.ocrw-history {
+	margin: 0;
+	padding-left: 20px;
+}
+
+.ocrw-history li {
+	margin-bottom: 12px;
+}
+
+.ocrw-history time {
+	display: block;
+	margin-top: 3px;
+	color: var(--ocrw-muted);
+	font-size: 12px;
+}
+
+.ocrw-history p {
+	margin: 5px 0 0;
+	white-space: normal;
+}
+
+.ocrw-order-lock .description {
+	display: block;
+	margin-left: 22px;
+}
+
+@media (max-width: 782px) {
+	.ocrw-detail-layout {
+		grid-template-columns: 1fr;
+	}
+
+	.ocrw-decision-actions .button {
+		min-height: 36px;
+	}
+}

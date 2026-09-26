@@ -1,0 +1,158 @@
+.ocrw-request-page {
+	--ocrw-ink: #1d2b35;
+	--ocrw-muted: #52616b;
+	--ocrw-line: #d5dadd;
+	--ocrw-paper: #fff;
+	--ocrw-wash: #f5f6f4;
+	--ocrw-accent: #176c68;
+	color: var(--ocrw-ink);
+	padding: clamp(20px, 5vw, 56px) 16px;
+}
+
+.ocrw-request-page__inner {
+	max-width: 760px;
+	margin: 0 auto;
+}
+
+.ocrw-request-panel {
+	padding: clamp(20px, 4vw, 40px);
+	border: 1px solid var(--ocrw-line);
+	background: var(--ocrw-paper);
+}
+
+.ocrw-request-panel h1 {
+	margin: 0 0 12px;
+	color: var(--ocrw-ink);
+	font-size: clamp(1.6rem, 3.3vw, 2rem);
+	line-height: 1.2;
+}
+
+.ocrw-request-panel > p {
+	max-width: 650px;
+	color: var(--ocrw-muted);
+	line-height: 1.65;
+}
+
+.ocrw-request-eyebrow {
+	margin: 0 0 8px;
+	color: var(--ocrw-accent) !important;
+	font-size: 0.875rem;
+	font-weight: 700;
+}
+
+.ocrw-request-notice {
+	margin: 18px 0;
+	padding: 12px 14px;
+	border-left: 4px solid #a33a2b;
+	background: #fbf1ef;
+	color: #64271f;
+}
+
+.ocrw-request-form fieldset {
+	margin: 26px 0 20px;
+	padding: 0;
+	border: 0;
+}
+
+.ocrw-request-form legend {
+	width: 100%;
+	margin-bottom: 14px;
+	padding-bottom: 9px;
+	border-bottom: 1px solid var(--ocrw-line);
+	font-size: 1.05rem;
+	font-weight: 700;
+}
+
+.ocrw-request-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 15px 18px;
+}
+
+.ocrw-request-field {
+	display: block;
+	min-width: 0;
+	color: var(--ocrw-ink);
+	font-size: 0.94rem;
+	font-weight: 600;
+}
+
+.ocrw-request-field > span {
+	display: block;
+	margin-bottom: 6px;
+}
+
+.ocrw-request-field input,
+.ocrw-request-field select,
+.ocrw-request-field textarea {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 44px;
+	padding: 9px 11px;
+	border: 1px solid #7d898e;
+	border-radius: 2px;
+	background: var(--ocrw-paper);
+	color: var(--ocrw-ink);
+	font: inherit;
+	font-weight: 400;
+}
+
+.ocrw-request-field textarea {
+	min-height: 108px;
+	resize: vertical;
+}
+
+.ocrw-request-field input:focus,
+.ocrw-request-field select:focus,
+.ocrw-request-field textarea:focus {
+	border-color: var(--ocrw-accent);
+	outline: 2px solid var(--ocrw-accent);
+	outline-offset: 1px;
+}
+
+.ocrw-request-field--note small {
+	display: block;
+	margin-top: 5px;
+	color: var(--ocrw-muted);
+	font-weight: 400;
+}
+
+.ocrw-request-disclosure {
+	margin: 22px 0 14px;
+	padding: 12px 14px;
+	border-left: 4px solid var(--ocrw-accent);
+	background: var(--ocrw-wash);
+	color: var(--ocrw-ink) !important;
+	font-size: 0.93rem;
+}
+
+.ocrw-request-submit {
+	min-height: 46px;
+	padding: 11px 18px;
+	border: 1px solid #115653;
+	border-radius: 2px;
+	background: var(--ocrw-accent);
+	color: #fff;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.ocrw-request-submit:hover {
+	background: #115653;
+}
+
+.ocrw-request-submit:focus-visible {
+	outline: 3px solid #1d2b35;
+	outline-offset: 3px;
+}
+
+@media (max-width: 620px) {
+	.ocrw-request-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.ocrw-request-panel {
+		padding: 20px 16px;
+	}
+}

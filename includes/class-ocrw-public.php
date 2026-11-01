@@ -150,7 +150,7 @@ class OCRW_Public {
 		}
 		set_transient( $rate_key, $attempts + 1, HOUR_IN_SECONDS );
 
-		$address = isset( $_POST['ocrw_address'] ) && is_array( $_POST['ocrw_address'] ) ? wp_unslash( $_POST['ocrw_address'] ) : array();
+		$address = isset( $_POST['ocrw_address'] ) && is_array( $_POST['ocrw_address'] ) ? map_deep( wp_unslash( $_POST['ocrw_address'] ), 'sanitize_text_field' ) : array();
 		$values  = OCRW_Requests::validate_address( $order, $address );
 		if ( is_wp_error( $values ) ) {
 			$notice = in_array( $values->get_error_code(), array( 'ocrw_invalid_country', 'ocrw_invalid_state', 'ocrw_invalid_postcode', 'ocrw_required_field', 'ocrw_no_changes', 'ocrw_request_already_open' ), true )

@@ -59,8 +59,8 @@ class OCRW_Requests {
 			self::POST_TYPE,
 			array(
 				'labels'              => array(
-					'name'          => __( 'Order change requests', 'order-change-request-for-woocommerce' ),
-					'singular_name' => __( 'Order change request', 'order-change-request-for-woocommerce' ),
+					'name'          => __( 'Order change requests', 'shahid-irfan-order-change-requests' ),
+					'singular_name' => __( 'Order change request', 'shahid-irfan-order-change-requests' ),
 				),
 				'public'              => false,
 				'publicly_queryable'  => false,
@@ -83,16 +83,16 @@ class OCRW_Requests {
 	 */
 	public static function field_labels() {
 		return array(
-			'shipping_first_name' => __( 'First name', 'order-change-request-for-woocommerce' ),
-			'shipping_last_name'  => __( 'Last name', 'order-change-request-for-woocommerce' ),
-			'shipping_company'    => __( 'Company', 'order-change-request-for-woocommerce' ),
-			'shipping_address_1'  => __( 'Address line 1', 'order-change-request-for-woocommerce' ),
-			'shipping_address_2'  => __( 'Address line 2', 'order-change-request-for-woocommerce' ),
-			'shipping_city'       => __( 'City', 'order-change-request-for-woocommerce' ),
-			'shipping_state'      => __( 'State / province', 'order-change-request-for-woocommerce' ),
-			'shipping_postcode'   => __( 'Postcode', 'order-change-request-for-woocommerce' ),
-			'shipping_country'    => __( 'Country', 'order-change-request-for-woocommerce' ),
-			'billing_phone'       => __( 'Phone', 'order-change-request-for-woocommerce' ),
+			'shipping_first_name' => __( 'First name', 'shahid-irfan-order-change-requests' ),
+			'shipping_last_name'  => __( 'Last name', 'shahid-irfan-order-change-requests' ),
+			'shipping_company'    => __( 'Company', 'shahid-irfan-order-change-requests' ),
+			'shipping_address_1'  => __( 'Address line 1', 'shahid-irfan-order-change-requests' ),
+			'shipping_address_2'  => __( 'Address line 2', 'shahid-irfan-order-change-requests' ),
+			'shipping_city'       => __( 'City', 'shahid-irfan-order-change-requests' ),
+			'shipping_state'      => __( 'State / province', 'shahid-irfan-order-change-requests' ),
+			'shipping_postcode'   => __( 'Postcode', 'shahid-irfan-order-change-requests' ),
+			'shipping_country'    => __( 'Country', 'shahid-irfan-order-change-requests' ),
+			'billing_phone'       => __( 'Phone', 'shahid-irfan-order-change-requests' ),
 		);
 	}
 
@@ -255,7 +255,7 @@ class OCRW_Requests {
 		}
 
 		if ( ! isset( $countries[ $country ] ) ) {
-			return new \WP_Error( 'ocrw_invalid_country', __( 'Choose a country that this store can ship to.', 'order-change-request-for-woocommerce' ) );
+			return new \WP_Error( 'ocrw_invalid_country', __( 'Choose a country that this store can ship to.', 'shahid-irfan-order-change-requests' ) );
 		}
 
 		foreach ( $labels as $key => $label ) {
@@ -269,7 +269,7 @@ class OCRW_Requests {
 					'ocrw_field_too_long',
 					sprintf(
 						/* translators: %s: Customer delivery field label, such as address or phone. */
-						__( '%s is too long.', 'order-change-request-for-woocommerce' ),
+						__( '%s is too long.', 'shahid-irfan-order-change-requests' ),
 						$label
 					)
 				);
@@ -280,13 +280,13 @@ class OCRW_Requests {
 
 		$states = WC()->countries->get_states( $country );
 		if ( is_array( $states ) && $states && '' !== $values['shipping_state'] && ! isset( $states[ $values['shipping_state'] ] ) ) {
-			return new \WP_Error( 'ocrw_invalid_state', __( 'Choose a valid state or province for the selected country.', 'order-change-request-for-woocommerce' ) );
+			return new \WP_Error( 'ocrw_invalid_state', __( 'Choose a valid state or province for the selected country.', 'shahid-irfan-order-change-requests' ) );
 		}
 
 		if ( ! empty( $values['shipping_postcode'] ) ) {
 			$postcode = wc_format_postcode( $values['shipping_postcode'], $country );
 			if ( ! \WC_Validation::is_postcode( $postcode, $country ) ) {
-				return new \WP_Error( 'ocrw_invalid_postcode', __( 'Enter a valid postcode for the selected country.', 'order-change-request-for-woocommerce' ) );
+				return new \WP_Error( 'ocrw_invalid_postcode', __( 'Enter a valid postcode for the selected country.', 'shahid-irfan-order-change-requests' ) );
 			}
 			$values['shipping_postcode'] = $postcode;
 		}
@@ -294,12 +294,12 @@ class OCRW_Requests {
 		$locale_fields = WC()->countries->get_address_fields( $country, 'shipping_' );
 		foreach ( $locale_fields as $field_key => $field ) {
 			if ( ! empty( $field['required'] ) && isset( $values[ $field_key ] ) && '' === trim( $values[ $field_key ] ) ) {
-				$field_label = isset( $labels[ $field_key ] ) ? $labels[ $field_key ] : __( 'Shipping address', 'order-change-request-for-woocommerce' );
+				$field_label = isset( $labels[ $field_key ] ) ? $labels[ $field_key ] : __( 'Shipping address', 'shahid-irfan-order-change-requests' );
 				return new \WP_Error(
 					'ocrw_required_field',
 					sprintf(
 						/* translators: %s: Required customer delivery field label. */
-						__( '%s is required.', 'order-change-request-for-woocommerce' ),
+						__( '%s is required.', 'shahid-irfan-order-change-requests' ),
 						$field_label
 					)
 				);
@@ -319,7 +319,7 @@ class OCRW_Requests {
 	 */
 	public static function create_request( $order, $new_values, $customer_note ) {
 		if ( self::has_open_request( $order->get_id() ) ) {
-			return new \WP_Error( 'ocrw_request_already_open', __( 'There is already an open request for this order.', 'order-change-request-for-woocommerce' ) );
+			return new \WP_Error( 'ocrw_request_already_open', __( 'There is already an open request for this order.', 'shahid-irfan-order-change-requests' ) );
 		}
 
 		$old_values = self::order_values( $order );
@@ -331,7 +331,7 @@ class OCRW_Requests {
 		}
 
 		if ( ! $changes ) {
-			return new \WP_Error( 'ocrw_no_changes', __( 'Change at least one delivery detail before submitting.', 'order-change-request-for-woocommerce' ) );
+			return new \WP_Error( 'ocrw_no_changes', __( 'Change at least one delivery detail before submitting.', 'shahid-irfan-order-change-requests' ) );
 		}
 
 		$request_id = wp_insert_post(
@@ -340,7 +340,7 @@ class OCRW_Requests {
 				'post_status' => 'private',
 				'post_title'  => sprintf(
 					/* translators: %s: WooCommerce order number. */
-					__( 'Order #%s change request', 'order-change-request-for-woocommerce' ),
+					__( 'Order #%s change request', 'shahid-irfan-order-change-requests' ),
 					$order->get_order_number()
 				),
 				'post_author' => get_current_user_id(),
@@ -373,8 +373,8 @@ class OCRW_Requests {
 		$note_lines = array();
 		foreach ( $changes as $key => $value ) {
 			$label        = isset( self::field_labels()[ $key ] ) ? self::field_labels()[ $key ] : $key;
-			$old_display  = '' !== $old_values[ $key ] ? $old_values[ $key ] : __( 'Empty', 'order-change-request-for-woocommerce' );
-			$new_display  = '' !== $value ? $value : __( 'Empty', 'order-change-request-for-woocommerce' );
+			$old_display  = '' !== $old_values[ $key ] ? $old_values[ $key ] : __( 'Empty', 'shahid-irfan-order-change-requests' );
+			$new_display  = '' !== $value ? $value : __( 'Empty', 'shahid-irfan-order-change-requests' );
 			$note_lines[] = sprintf( '%1$s: %2$s → %3$s', $label, $old_display, $new_display );
 		}
 		self::add_private_order_note(
@@ -382,7 +382,7 @@ class OCRW_Requests {
 			$order,
 			sprintf(
 				/* translators: 1: Request ID. 2: Summary of the customer's proposed changes. */
-				__( 'Delivery correction request #%1$d submitted. Proposed changes: %2$s', 'order-change-request-for-woocommerce' ),
+				__( 'Delivery correction request #%1$d submitted. Proposed changes: %2$s', 'shahid-irfan-order-change-requests' ),
 				$request_id,
 				implode( '; ', $note_lines )
 			)

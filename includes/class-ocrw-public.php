@@ -35,16 +35,16 @@ class OCRW_Public {
 	 */
 	public static function notice_message( $notice ) {
 		$messages = array(
-			'ocrw_rate_limited'         => __( 'Too many attempts were made from this connection. Wait an hour before trying again.', 'order-change-request-for-woocommerce' ),
-			'ocrw_invalid_country'      => __( 'Choose a country that this store can ship to.', 'order-change-request-for-woocommerce' ),
-			'ocrw_invalid_state'        => __( 'Choose a valid state or province for the selected country.', 'order-change-request-for-woocommerce' ),
-			'ocrw_invalid_postcode'     => __( 'Enter a valid postcode for the selected country.', 'order-change-request-for-woocommerce' ),
-			'ocrw_required_field'       => __( 'Complete the required delivery address fields.', 'order-change-request-for-woocommerce' ),
-			'ocrw_no_changes'           => __( 'Change at least one delivery detail before submitting.', 'order-change-request-for-woocommerce' ),
-			'ocrw_request_already_open' => __( 'There is already an open request for this order. Contact the store if you need to add information.', 'order-change-request-for-woocommerce' ),
-			'ocrw_invalid_input'        => __( 'Check the delivery details and try again.', 'order-change-request-for-woocommerce' ),
+			'ocrw_rate_limited'         => __( 'Too many attempts were made from this connection. Wait an hour before trying again.', 'shahid-irfan-order-change-requests' ),
+			'ocrw_invalid_country'      => __( 'Choose a country that this store can ship to.', 'shahid-irfan-order-change-requests' ),
+			'ocrw_invalid_state'        => __( 'Choose a valid state or province for the selected country.', 'shahid-irfan-order-change-requests' ),
+			'ocrw_invalid_postcode'     => __( 'Enter a valid postcode for the selected country.', 'shahid-irfan-order-change-requests' ),
+			'ocrw_required_field'       => __( 'Complete the required delivery address fields.', 'shahid-irfan-order-change-requests' ),
+			'ocrw_no_changes'           => __( 'Change at least one delivery detail before submitting.', 'shahid-irfan-order-change-requests' ),
+			'ocrw_request_already_open' => __( 'There is already an open request for this order. Contact the store if you need to add information.', 'shahid-irfan-order-change-requests' ),
+			'ocrw_invalid_input'        => __( 'Check the delivery details and try again.', 'shahid-irfan-order-change-requests' ),
 		);
-		return isset( $messages[ $notice ] ) ? $messages[ $notice ] : __( 'Your request could not be submitted. Contact the store for help.', 'order-change-request-for-woocommerce' );
+		return isset( $messages[ $notice ] ) ? $messages[ $notice ] : __( 'Your request could not be submitted. Contact the store for help.', 'shahid-irfan-order-change-requests' );
 	}
 
 	/**
@@ -140,7 +140,7 @@ class OCRW_Public {
 		$nonce     = isset( $_POST['ocrw_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['ocrw_nonce'] ) ) : '';
 
 		if ( ! $order || ! wp_verify_nonce( $nonce, 'ocrw_submit_request_' . $order_id ) ) {
-			wp_die( esc_html__( 'This request link is invalid or has expired. Open the latest link from your order email or account.', 'order-change-request-for-woocommerce' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'This request link is invalid or has expired. Open the latest link from your order email or account.', 'shahid-irfan-order-change-requests' ), '', array( 'response' => 403 ) );
 		}
 
 		$rate_key = $this->rate_limit_key( $order_id );
@@ -231,15 +231,15 @@ class OCRW_Public {
 
 		$url = OCRW_Requests::request_url( $order );
 		if ( $plain_text ) {
-			echo "\n" . esc_html__( 'Need to correct your delivery details?', 'order-change-request-for-woocommerce' ) . "\n" . esc_url( $url ) . "\n";
+			echo "\n" . esc_html__( 'Need to correct your delivery details?', 'shahid-irfan-order-change-requests' ) . "\n" . esc_url( $url ) . "\n";
 			return;
 		}
 
 		printf(
 			'<p class="ocrw-email-link"><a href="%1$s">%2$s</a> %3$s</p>',
 			esc_url( $url ),
-			esc_html__( 'Need to correct your delivery details?', 'order-change-request-for-woocommerce' ),
-			esc_html__( 'Send a request for the store to review.', 'order-change-request-for-woocommerce' )
+			esc_html__( 'Need to correct your delivery details?', 'shahid-irfan-order-change-requests' ),
+			esc_html__( 'Send a request for the store to review.', 'shahid-irfan-order-change-requests' )
 		);
 	}
 	// phpcs:enable Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
@@ -256,7 +256,7 @@ class OCRW_Public {
 		if ( ! empty( $settings['show_account_link'] ) && OCRW_Requests::is_eligible( $order ) && ! OCRW_Requests::has_open_request( $order->get_id() ) ) {
 			$actions['ocrw_request'] = array(
 				'url'  => OCRW_Requests::request_url( $order ),
-				'name' => __( 'Request delivery correction', 'order-change-request-for-woocommerce' ),
+				'name' => __( 'Request delivery correction', 'shahid-irfan-order-change-requests' ),
 			);
 		}
 		return $actions;
@@ -277,7 +277,7 @@ class OCRW_Public {
 		printf(
 			'<p class="ocrw-order-link"><a class="button" href="%1$s">%2$s</a></p>',
 			esc_url( OCRW_Requests::request_url( $order ) ),
-			esc_html__( 'Request a delivery correction', 'order-change-request-for-woocommerce' )
+			esc_html__( 'Request a delivery correction', 'shahid-irfan-order-change-requests' )
 		);
 	}
 
@@ -292,23 +292,23 @@ class OCRW_Public {
 		$queue_url = admin_url( 'admin.php?page=ocrw-requests&request_id=' . absint( $request_id ) );
 		$subject   = sprintf(
 			/* translators: %s: WooCommerce order number. */
-			__( 'Address change request for order #%s', 'order-change-request-for-woocommerce' ),
+			__( 'Address change request for order #%s', 'shahid-irfan-order-change-requests' ),
 			$order->get_order_number()
 		);
 		$store_body = sprintf(
 			'<p>%1$s</p><p><a href="%2$s">%3$s</a></p>',
-			esc_html__( 'A customer has submitted a delivery detail correction request.', 'order-change-request-for-woocommerce' ),
+			esc_html__( 'A customer has submitted a delivery detail correction request.', 'shahid-irfan-order-change-requests' ),
 			esc_url( $queue_url ),
-			esc_html__( 'Review the request in WooCommerce', 'order-change-request-for-woocommerce' )
+			esc_html__( 'Review the request in WooCommerce', 'shahid-irfan-order-change-requests' )
 		);
-		$this->send_mail( get_option( 'admin_email' ), $subject, __( 'New order change request', 'order-change-request-for-woocommerce' ), $store_body );
+		$this->send_mail( get_option( 'admin_email' ), $subject, __( 'New order change request', 'shahid-irfan-order-change-requests' ), $store_body );
 
 		$customer_body = sprintf(
 			'<p>%1$s</p><p>%2$s</p>',
-			esc_html__( 'Your request has been sent to the store for review.', 'order-change-request-for-woocommerce' ),
-			esc_html__( 'Your order details will not change unless the store approves it. If approved, update or reprint your shipping label separately.', 'order-change-request-for-woocommerce' )
+			esc_html__( 'Your request has been sent to the store for review.', 'shahid-irfan-order-change-requests' ),
+			esc_html__( 'Your order details will not change unless the store approves it. If approved, update or reprint your shipping label separately.', 'shahid-irfan-order-change-requests' )
 		);
-		$this->send_mail( $order->get_billing_email(), __( 'We received your delivery correction request', 'order-change-request-for-woocommerce' ), __( 'Request received', 'order-change-request-for-woocommerce' ), $customer_body );
+		$this->send_mail( $order->get_billing_email(), __( 'We received your delivery correction request', 'shahid-irfan-order-change-requests' ), __( 'Request received', 'shahid-irfan-order-change-requests' ), $customer_body );
 	}
 
 	/**
@@ -321,26 +321,26 @@ class OCRW_Public {
 	 */
 	public static function send_decision_email( $order, $action, $message = '' ) {
 		$subjects = array(
-			'approved'            => __( 'Your delivery correction was approved', 'order-change-request-for-woocommerce' ),
-			'rejected'            => __( 'Update on your delivery correction request', 'order-change-request-for-woocommerce' ),
-			'needs_clarification' => __( 'The store needs more information about your request', 'order-change-request-for-woocommerce' ),
-			'stale'               => __( 'The store needs to review your delivery correction request', 'order-change-request-for-woocommerce' ),
+			'approved'            => __( 'Your delivery correction was approved', 'shahid-irfan-order-change-requests' ),
+			'rejected'            => __( 'Update on your delivery correction request', 'shahid-irfan-order-change-requests' ),
+			'needs_clarification' => __( 'The store needs more information about your request', 'shahid-irfan-order-change-requests' ),
+			'stale'               => __( 'The store needs to review your delivery correction request', 'shahid-irfan-order-change-requests' ),
 		);
 		$headings = array(
-			'approved'            => __( 'Your request was approved', 'order-change-request-for-woocommerce' ),
-			'rejected'            => __( 'Your request was not approved', 'order-change-request-for-woocommerce' ),
-			'needs_clarification' => __( 'The store needs more information', 'order-change-request-for-woocommerce' ),
-			'stale'               => __( 'Your order details changed before review', 'order-change-request-for-woocommerce' ),
+			'approved'            => __( 'Your request was approved', 'shahid-irfan-order-change-requests' ),
+			'rejected'            => __( 'Your request was not approved', 'shahid-irfan-order-change-requests' ),
+			'needs_clarification' => __( 'The store needs more information', 'shahid-irfan-order-change-requests' ),
+			'stale'               => __( 'Your order details changed before review', 'shahid-irfan-order-change-requests' ),
 		);
 		$bodies   = array(
-			'approved'            => __( 'The store updated the delivery details on your order. Any shipping label or carrier record still needs to be updated separately by the store.', 'order-change-request-for-woocommerce' ),
-			'rejected'            => __( 'The store did not approve the requested change. Contact the store if you need help.', 'order-change-request-for-woocommerce' ),
-			'needs_clarification' => __( 'Please reply to the store using the contact details on its website. Your order has not been changed.', 'order-change-request-for-woocommerce' ),
-			'stale'               => __( 'The order address changed after you sent the request. The store will review the details before making any update.', 'order-change-request-for-woocommerce' ),
+			'approved'            => __( 'The store updated the delivery details on your order. Any shipping label or carrier record still needs to be updated separately by the store.', 'shahid-irfan-order-change-requests' ),
+			'rejected'            => __( 'The store did not approve the requested change. Contact the store if you need help.', 'shahid-irfan-order-change-requests' ),
+			'needs_clarification' => __( 'Please reply to the store using the contact details on its website. Your order has not been changed.', 'shahid-irfan-order-change-requests' ),
+			'stale'               => __( 'The order address changed after you sent the request. The store will review the details before making any update.', 'shahid-irfan-order-change-requests' ),
 		);
 		$body     = '<p>' . esc_html( isset( $bodies[ $action ] ) ? $bodies[ $action ] : $bodies['rejected'] ) . '</p>';
 		if ( '' !== trim( $message ) ) {
-			$body .= '<p><strong>' . esc_html__( 'Message from the store:', 'order-change-request-for-woocommerce' ) . '</strong><br>' . nl2br( esc_html( $message ) ) . '</p>';
+			$body .= '<p><strong>' . esc_html__( 'Message from the store:', 'shahid-irfan-order-change-requests' ) . '</strong><br>' . nl2br( esc_html( $message ) ) . '</p>';
 		}
 
 		$instance = new self();

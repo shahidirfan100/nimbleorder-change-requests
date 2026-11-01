@@ -2,7 +2,7 @@
 
 ## What the plugin does
 
-Order Change Request for WooCommerce lets a customer send a proposed correction to a paid order's shipping address or phone. A store manager checks the request and decides what to do. The order stays as it is until approval.
+Shahid Irfan Order Change Requests for WooCommerce lets a customer send a proposed correction to a paid order's shipping address or phone. A store manager checks the request and decides what to do. The order stays as it is until approval.
 
 The customer cannot change products, quantities, prices, coupons, totals, payment information, refunds, or fulfillment status. The plugin does not contact a shipping carrier or change a label or tracking record.
 

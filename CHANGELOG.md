@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 — 2026-11-01
+- Added an author-distinctive plugin name and matching WordPress.org slug/text domain.
+- Allowed WooCommerce store managers to save plugin settings through the Settings API.
+- Added automated WordPress Plugin Check and PHP syntax checks in GitHub Actions.
+
 ## 1.0.0 — 2026-09-26
 
 - Added signed, expiring guest and customer request links.

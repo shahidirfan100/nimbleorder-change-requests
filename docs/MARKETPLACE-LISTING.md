@@ -2,7 +2,7 @@
 
 ## Product name
 
-Order Change Request for WooCommerce
+Shahid Irfan Order Change Requests for WooCommerce
 
 ## One-line description
 
@@ -14,7 +14,7 @@ Give customers a signed, time-limited link to request a shipping address or phon
 
 ## Long description
 
-Customers sometimes notice a delivery address mistake after checkout. Changing a paid order manually can disrupt fulfillment or leave a shipping label out of sync. Order Change Request for WooCommerce gives customers a clear way to propose a correction while keeping control with the store.
+Customers sometimes notice a delivery address mistake after checkout. Changing a paid order manually can disrupt fulfillment or leave a shipping label out of sync. Shahid Irfan Order Change Requests for WooCommerce gives customers a clear way to propose a correction while keeping control with the store.
 
 Eligible customers open a signed, expiring link from their order email or My Account page. They can propose changes to the shipping address or phone and add a short note. A merchant reviews the old and proposed values, order status, shipping method, and possible shipping evidence before deciding.
 

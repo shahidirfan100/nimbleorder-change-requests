@@ -1,0 +1,36 @@
+name: WordPress plugin checks
+
+on:
+  push:
+    branches: [main, plugin-review-fixes]
+  pull_request:
+    branches: [main]
+
+jobs:
+  php-syntax:
+    name: PHP ${{ matrix.php }} syntax
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['7.4', '8.3']
+    steps:
+      - name: Check out the plugin
+        uses: actions/checkout@v4
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+      - name: Check PHP syntax
+        run: find . -path ./.git -prune -o -name '*.php' -print0 | xargs -0 -n 1 php -l
+
+  plugin-check:
+    name: WordPress Plugin Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the plugin
+        uses: actions/checkout@v4
+      - name: Run Plugin Check
+        uses: wordpress/plugin-check-action@v1
+        with:
+          slug: shahid-irfan-order-change-requests
+          strict: true

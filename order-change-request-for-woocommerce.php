@@ -1,15 +1,15 @@
 <?php
 /**
- * Plugin Name:       Order Change Request for WooCommerce
+ * Plugin Name:       Shahid Irfan Order Change Requests for WooCommerce
  * Description:       Lets customers request delivery detail corrections on paid orders for merchant review.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Shahid Irfan
  * Author URI:        https://profiles.wordpress.org/shahidirfan100/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       order-change-request-for-woocommerce
+ * Text Domain:       shahid-irfan-order-change-requests
  * Domain Path:       /languages
  * Requires Plugins:  woocommerce
  * WC requires at least: 8.2
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'OCRW_VERSION', '1.0.0' );
+define( 'OCRW_VERSION', '1.0.1' );
 define( 'OCRW_FILE', __FILE__ );
 define( 'OCRW_DIR', plugin_dir_path( __FILE__ ) );
 define( 'OCRW_URL', plugin_dir_url( __FILE__ ) );

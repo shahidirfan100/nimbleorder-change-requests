@@ -1,4 +1,4 @@
-# Order Change Request for WooCommerce
+# Shahid Irfan Order Change Requests for WooCommerce
 
 Let customers request a delivery address or phone correction on an eligible paid order. A store manager reviews every request before WooCommerce order details change.
 
@@ -26,7 +26,7 @@ Completed, cancelled, refunded, and failed orders are always closed. Subscriptio
 ## Install
 
 1. In WordPress, go to **Plugins → Add New Plugin → Upload Plugin**.
-2. Upload `order-change-request-for-woocommerce.zip` and select **Install Now**.
+2. Upload `shahid-irfan-order-change-requests.zip` and select **Install Now**.
 3. Activate the plugin.
 4. Open **WooCommerce → Order Change Request Settings**.
 5. Confirm the request window, eligible statuses, customer link locations, and uninstall data preference.

@@ -31,12 +31,12 @@ jobs:
         uses: actions/checkout@v4
       - name: Prepare install package
         run: |
-          mkdir -p "$RUNNER_TEMP/plugin-build/shahid-irfan-order-change-requests"
-          cp order-change-request-for-woocommerce.php readme.txt LICENSE uninstall.php "$RUNNER_TEMP/plugin-build/shahid-irfan-order-change-requests/"
-          cp -R assets includes templates "$RUNNER_TEMP/plugin-build/shahid-irfan-order-change-requests/"
+          mkdir -p "$RUNNER_TEMP/plugin-build/nimbleorder-change-requests"
+          cp order-change-request-for-woocommerce.php readme.txt LICENSE uninstall.php "$RUNNER_TEMP/plugin-build/nimbleorder-change-requests/"
+          cp -R assets includes templates "$RUNNER_TEMP/plugin-build/nimbleorder-change-requests/"
       - name: Run Plugin Check
         uses: wordpress/plugin-check-action@v1
         with:
-          build-dir: ${{ runner.temp }}/plugin-build/shahid-irfan-order-change-requests
-          slug: shahid-irfan-order-change-requests
+          build-dir: ${{ runner.temp }}/plugin-build/nimbleorder-change-requests
+          slug: nimbleorder-change-requests
           strict: false

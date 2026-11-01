@@ -1,4 +1,4 @@
-=== Shahid Irfan Order Change Requests for WooCommerce ===
+=== NimbleOrder Change Requests for WooCommerce ===
 Contributors: shahidirfan100
 Tags: woocommerce, orders, address, customer-service, shipping
 Requires at least: 6.5
@@ -12,7 +12,7 @@ Give customers a safe way to request delivery address corrections on paid WooCom
 
 == Description ==
 
-Customers sometimes notice an apartment number, postcode, or phone number is wrong after paying. Shahid Irfan Order Change Requests for WooCommerce gives them a signed, time-limited request link without exposing direct editing of paid orders.
+Customers sometimes notice an apartment number, postcode, or phone number is wrong after paying. NimbleOrder Change Requests for WooCommerce gives them a signed, time-limited request link without exposing direct editing of paid orders.
 
 The customer can propose shipping address and phone changes, then the store reviews the before-and-after values in WooCommerce. No order field changes until a manager approves the request.
 
@@ -41,7 +41,7 @@ Completed, cancelled, refunded, and failed orders are always closed. The order m
 == Installation ==
 
 1. Upload the plugin ZIP from **Plugins → Add New Plugin → Upload Plugin**.
-2. Install and activate **Shahid Irfan Order Change Requests for WooCommerce**.
+2. Install and activate **NimbleOrder Change Requests for WooCommerce**.
 3. Open **WooCommerce → Order Change Request Settings** and review the eligibility and customer link settings.
 4. Review incoming requests in **WooCommerce → Order Change Requests**.
 
@@ -80,7 +80,7 @@ The plugin stores the current and proposed address fields, phone, customer messa
 == Changelog ==
 
 = 1.0.1 =
-* Added a distinctive author prefix to the plugin name and slug.
+* Added the NimbleOrder brand prefix to the plugin name and slug.
 * Fixed settings saves for WooCommerce store managers.
 * Added WordPress Plugin Check to GitHub Actions.
 

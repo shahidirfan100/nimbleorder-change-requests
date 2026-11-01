@@ -73,7 +73,7 @@ class OCRW_Main {
 
 		printf(
 			'<div class="notice notice-error"><p>%1$s</p></div>',
-			esc_html__( 'Shahid Irfan Order Change Requests for WooCommerce requires WooCommerce to be installed and active.', 'shahid-irfan-order-change-requests' )
+			esc_html__( 'NimbleOrder Change Requests for WooCommerce requires WooCommerce to be installed and active.', 'nimbleorder-change-requests' )
 		);
 	}
 }

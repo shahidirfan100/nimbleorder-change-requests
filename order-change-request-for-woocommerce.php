@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Shahid Irfan Order Change Requests for WooCommerce
+ * Plugin Name:       NimbleOrder Change Requests for WooCommerce
  * Description:       Lets customers request delivery detail corrections on paid orders for merchant review.
  * Version:           1.0.1
  * Requires at least: 6.5
@@ -9,7 +9,7 @@
  * Author URI:        https://profiles.wordpress.org/shahidirfan100/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       shahid-irfan-order-change-requests
+ * Text Domain:       nimbleorder-change-requests
  * Requires Plugins:  woocommerce
  * WC requires at least: 8.2
  * WC tested up to:   11.1.2

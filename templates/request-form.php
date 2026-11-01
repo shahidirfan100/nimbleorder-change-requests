@@ -16,7 +16,7 @@ $ocrw_order_label = '';
 if ( $ocrw_order ) {
 	$ocrw_order_label = sprintf(
 		/* translators: %s: WooCommerce order number. */
-		__( 'Order #%s', 'shahid-irfan-order-change-requests' ),
+		__( 'Order #%s', 'nimbleorder-change-requests' ),
 		$ocrw_order->get_order_number()
 	);
 }
@@ -51,26 +51,26 @@ get_header();
 	<div class="ocrw-request-page__inner">
 		<?php if ( ! $ocrw_order ) : ?>
 			<section class="ocrw-request-panel">
-				<h1><?php esc_html_e( 'Delivery detail request unavailable', 'shahid-irfan-order-change-requests' ); ?></h1>
-				<p><?php esc_html_e( 'This link is invalid, expired, or the order is no longer eligible for a correction request. Open the latest link from your order email or contact the store.', 'shahid-irfan-order-change-requests' ); ?></p>
+				<h1><?php esc_html_e( 'Delivery detail request unavailable', 'nimbleorder-change-requests' ); ?></h1>
+				<p><?php esc_html_e( 'This link is invalid, expired, or the order is no longer eligible for a correction request. Open the latest link from your order email or contact the store.', 'nimbleorder-change-requests' ); ?></p>
 			</section>
 		<?php elseif ( 'submitted' === $ocrw_notice ) : ?>
 			<section class="ocrw-request-panel" role="status">
 				<p class="ocrw-request-eyebrow"><?php echo esc_html( $ocrw_order_label ); ?></p>
-				<h1><?php esc_html_e( 'Your request is with the store', 'shahid-irfan-order-change-requests' ); ?></h1>
-				<p><?php esc_html_e( 'The store will review the proposed delivery detail changes. Your order has not changed yet. If the store approves the request, it must update or reprint the shipping label separately.', 'shahid-irfan-order-change-requests' ); ?></p>
+				<h1><?php esc_html_e( 'Your request is with the store', 'nimbleorder-change-requests' ); ?></h1>
+				<p><?php esc_html_e( 'The store will review the proposed delivery detail changes. Your order has not changed yet. If the store approves the request, it must update or reprint the shipping label separately.', 'nimbleorder-change-requests' ); ?></p>
 			</section>
 		<?php elseif ( OCRW_Requests::has_open_request( $ocrw_order->get_id() ) ) : ?>
 			<section class="ocrw-request-panel" role="status">
 				<p class="ocrw-request-eyebrow"><?php echo esc_html( $ocrw_order_label ); ?></p>
-				<h1><?php esc_html_e( 'A request is already open', 'shahid-irfan-order-change-requests' ); ?></h1>
-				<p><?php esc_html_e( 'The store has your delivery correction request. Reply to its email if you need to add information. Do not submit another request for this order.', 'shahid-irfan-order-change-requests' ); ?></p>
+				<h1><?php esc_html_e( 'A request is already open', 'nimbleorder-change-requests' ); ?></h1>
+				<p><?php esc_html_e( 'The store has your delivery correction request. Reply to its email if you need to add information. Do not submit another request for this order.', 'nimbleorder-change-requests' ); ?></p>
 			</section>
 		<?php else : ?>
 			<section class="ocrw-request-panel">
 				<p class="ocrw-request-eyebrow"><?php echo esc_html( $ocrw_order_label ); ?></p>
-				<h1><?php esc_html_e( 'Request a delivery correction', 'shahid-irfan-order-change-requests' ); ?></h1>
-				<p><?php esc_html_e( 'Propose the details you want corrected. The store will review your request before making any change. Products, prices, totals, and payment details cannot be changed here.', 'shahid-irfan-order-change-requests' ); ?></p>
+				<h1><?php esc_html_e( 'Request a delivery correction', 'nimbleorder-change-requests' ); ?></h1>
+				<p><?php esc_html_e( 'Propose the details you want corrected. The store will review your request before making any change. Products, prices, totals, and payment details cannot be changed here.', 'nimbleorder-change-requests' ); ?></p>
 
 				<?php if ( '' !== $ocrw_notice ) : ?>
 					<div class="ocrw-request-notice" role="alert">
@@ -87,7 +87,7 @@ get_header();
 					<?php wp_nonce_field( 'ocrw_submit_request_' . $ocrw_order->get_id(), 'ocrw_nonce' ); ?>
 
 					<fieldset>
-						<legend><?php esc_html_e( 'Proposed delivery details', 'shahid-irfan-order-change-requests' ); ?></legend>
+						<legend><?php esc_html_e( 'Proposed delivery details', 'nimbleorder-change-requests' ); ?></legend>
 						<div class="ocrw-request-grid">
 							<?php foreach ( $ocrw_labels as $ocrw_key => $ocrw_label ) : ?>
 								<?php if ( 'shipping_country' === $ocrw_key ) : ?>
@@ -103,7 +103,7 @@ get_header();
 									<label class="ocrw-request-field" for="ocrw-shipping-state">
 										<span><?php echo esc_html( $ocrw_label ); ?></span>
 										<select id="ocrw-shipping-state" name="ocrw_address[<?php echo esc_attr( $ocrw_key ); ?>]" data-ocrw-state <?php echo ! empty( $ocrw_required_fields[ $ocrw_key ]['required'] ) ? 'required' : ''; ?>>
-											<option value=""><?php esc_html_e( 'Select a state or province', 'shahid-irfan-order-change-requests' ); ?></option>
+											<option value=""><?php esc_html_e( 'Select a state or province', 'nimbleorder-change-requests' ); ?></option>
 											<?php foreach ( $ocrw_states as $ocrw_state_code => $ocrw_state_name ) : ?>
 												<option value="<?php echo esc_attr( $ocrw_state_code ); ?>" <?php selected( $ocrw_values[ $ocrw_key ], $ocrw_state_code ); ?>><?php echo esc_html( $ocrw_state_name ); ?></option>
 											<?php endforeach; ?>
@@ -125,13 +125,13 @@ get_header();
 					</fieldset>
 
 					<label class="ocrw-request-field ocrw-request-field--note" for="ocrw-customer-note">
-						<span><?php esc_html_e( 'Message to the store', 'shahid-irfan-order-change-requests' ); ?></span>
+						<span><?php esc_html_e( 'Message to the store', 'nimbleorder-change-requests' ); ?></span>
 						<textarea id="ocrw-customer-note" name="ocrw_customer_note" rows="4" maxlength="2000" aria-describedby="ocrw-note-help"></textarea>
-						<small id="ocrw-note-help"><?php esc_html_e( 'Optional. Do not include payment information.', 'shahid-irfan-order-change-requests' ); ?></small>
+						<small id="ocrw-note-help"><?php esc_html_e( 'Optional. Do not include payment information.', 'nimbleorder-change-requests' ); ?></small>
 					</label>
 
-					<p class="ocrw-request-disclosure"><?php esc_html_e( 'Submitting this form does not update your order. The store must review and approve the request. A carrier label or tracking record is not changed by this plugin.', 'shahid-irfan-order-change-requests' ); ?></p>
-					<button type="submit" class="ocrw-request-submit"><?php esc_html_e( 'Send correction request', 'shahid-irfan-order-change-requests' ); ?></button>
+					<p class="ocrw-request-disclosure"><?php esc_html_e( 'Submitting this form does not update your order. The store must review and approve the request. A carrier label or tracking record is not changed by this plugin.', 'nimbleorder-change-requests' ); ?></p>
+					<button type="submit" class="ocrw-request-submit"><?php esc_html_e( 'Send correction request', 'nimbleorder-change-requests' ); ?></button>
 				</form>
 			</section>
 		<?php endif; ?>

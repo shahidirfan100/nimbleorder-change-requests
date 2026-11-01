@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       NimbleOrder Change Requests for WooCommerce
  * Description:       Lets customers request delivery detail corrections on paid orders for merchant review.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Shahid Irfan
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'OCRW_VERSION', '1.0.1' );
+define( 'OCRW_VERSION', '1.0.2' );
 define( 'OCRW_FILE', __FILE__ );
 define( 'OCRW_DIR', plugin_dir_path( __FILE__ ) );
 define( 'OCRW_URL', plugin_dir_url( __FILE__ ) );

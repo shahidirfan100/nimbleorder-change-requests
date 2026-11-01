@@ -53,7 +53,7 @@ class OCRW_Admin {
 	public function add_menu_pages() {
 		$this->page_hooks[] = add_submenu_page(
 			'woocommerce',
-			__( 'Order Change Requests', 'nimbleorder-change-requests' ),
+			__( 'NimbleOrder Change Requests', 'nimbleorder-change-requests' ),
 			__( 'Order Change Requests', 'nimbleorder-change-requests' ),
 			'manage_woocommerce', // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce defines this capability for store managers.
 			'ocrw-requests',
@@ -61,7 +61,7 @@ class OCRW_Admin {
 		);
 		$this->page_hooks[] = add_submenu_page(
 			'woocommerce',
-			__( 'Order Change Request Settings', 'nimbleorder-change-requests' ),
+			__( 'NimbleOrder Request Settings', 'nimbleorder-change-requests' ),
 			__( 'Order Change Request Settings', 'nimbleorder-change-requests' ),
 			'manage_woocommerce', // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce defines this capability for store managers.
 			'ocrw-settings',
@@ -155,9 +155,16 @@ class OCRW_Admin {
 		$settings = OCRW_Requests::settings();
 		?>
 		<div class="wrap ocrw-admin">
-			<h1><?php esc_html_e( 'Order Change Request settings', 'nimbleorder-change-requests' ); ?></h1>
-			<p class="ocrw-intro"><?php esc_html_e( 'Customers can propose delivery detail corrections. Every request remains subject to merchant review.', 'nimbleorder-change-requests' ); ?></p>
-			<form action="options.php" method="post">
+			<div class="ocrw-page-heading">
+				<img class="ocrw-brand-mark" src="<?php echo esc_url( OCRW_URL . 'assets/images/nimbleorder-mark.svg' ); ?>" alt="" width="40" height="40" aria-hidden="true">
+				<div>
+					<p class="ocrw-brand-name">NimbleOrder</p>
+					<h1><?php esc_html_e( 'Request settings', 'nimbleorder-change-requests' ); ?></h1>
+				</div>
+			</div>
+			<p class="ocrw-intro"><?php esc_html_e( 'Choose when customers can request shipping address or phone corrections and where request links appear.', 'nimbleorder-change-requests' ); ?></p>
+			<div class="ocrw-settings-panel">
+			<form action="options.php" method="post" class="ocrw-settings-form">
 				<?php settings_fields( 'ocrw_settings_group' ); ?>
 				<table class="form-table" role="presentation">
 					<tbody>
@@ -165,7 +172,7 @@ class OCRW_Admin {
 							<th scope="row"><label for="ocrw-request-window"><?php esc_html_e( 'Request window', 'nimbleorder-change-requests' ); ?></label></th>
 							<td>
 								<input id="ocrw-request-window" type="number" min="1" max="30" name="ocrw_settings[request_window_days]" value="<?php echo esc_attr( absint( $settings['request_window_days'] ) ); ?>" class="small-text">
-								<span><?php esc_html_e( 'days after order placement (1–30)', 'nimbleorder-change-requests' ); ?></span>
+								<span><?php esc_html_e( 'days after order placement (1 to 30)', 'nimbleorder-change-requests' ); ?></span>
 							</td>
 						</tr>
 						<tr>
@@ -176,7 +183,7 @@ class OCRW_Admin {
 									<?php foreach ( wc_get_order_statuses() as $key => $label ) : ?>
 										<?php $status = preg_replace( '/^wc-/', '', sanitize_key( $key ) ); ?>
 										<?php if ( in_array( $status, array( 'completed', 'cancelled', 'refunded', 'failed' ), true ) ) : ?>
-											<p><label><input type="checkbox" disabled> <?php echo esc_html( $label ); ?> — <?php esc_html_e( 'always closed', 'nimbleorder-change-requests' ); ?></label></p>
+										<p><label><input type="checkbox" disabled> <?php echo esc_html( $label ); ?>: <?php esc_html_e( 'always closed', 'nimbleorder-change-requests' ); ?></label></p>
 										<?php else : ?>
 											<p><label><input type="checkbox" name="ocrw_settings[eligible_statuses][]" value="<?php echo esc_attr( $status ); ?>" <?php checked( in_array( $status, (array) $settings['eligible_statuses'], true ) ); ?>> <?php echo esc_html( $label ); ?></label></p>
 										<?php endif; ?>
@@ -203,6 +210,7 @@ class OCRW_Admin {
 				</table>
 				<?php submit_button(); ?>
 			</form>
+			</div>
 			<p class="ocrw-settings-note"><?php esc_html_e( 'Approving a request changes only the allowlisted shipping address and phone fields. It does not edit products, totals, payment data, or shipping labels.', 'nimbleorder-change-requests' ); ?></p>
 		</div>
 		<?php
@@ -227,7 +235,14 @@ class OCRW_Admin {
 		$notice = isset( $_GET['ocrw_result'] ) ? sanitize_key( wp_unslash( $_GET['ocrw_result'] ) ) : '';
 		?>
 		<div class="wrap ocrw-admin">
-			<h1><?php esc_html_e( 'Order Change Requests', 'nimbleorder-change-requests' ); ?></h1>
+			<div class="ocrw-page-heading">
+				<img class="ocrw-brand-mark" src="<?php echo esc_url( OCRW_URL . 'assets/images/nimbleorder-mark.svg' ); ?>" alt="" width="40" height="40" aria-hidden="true">
+				<div>
+					<p class="ocrw-brand-name">NimbleOrder</p>
+					<h1><?php esc_html_e( 'Change requests', 'nimbleorder-change-requests' ); ?></h1>
+				</div>
+			</div>
+			<p class="ocrw-intro"><?php esc_html_e( 'Review customer requests for shipping address and phone corrections.', 'nimbleorder-change-requests' ); ?></p>
 			<?php if ( '' !== $notice ) : ?>
 				<div class="notice <?php echo 'saved' === $notice ? 'notice-success' : 'notice-warning'; ?> is-dismissible"><p><?php echo esc_html( $this->admin_notice_message( $notice ) ); ?></p></div>
 			<?php endif; ?>
@@ -292,6 +307,7 @@ class OCRW_Admin {
 			)
 		);
 		?>
+		<div class="ocrw-table-scroll" role="region" aria-label="<?php esc_attr_e( 'Change request list', 'nimbleorder-change-requests' ); ?>" tabindex="0">
 		<table class="widefat striped ocrw-queue">
 			<thead><tr>
 				<th scope="col"><?php esc_html_e( 'Submitted', 'nimbleorder-change-requests' ); ?></th>
@@ -332,6 +348,7 @@ class OCRW_Admin {
 				<?php endif; ?>
 			</tbody>
 		</table>
+		</div>
 		<?php
 		if ( $query->max_num_pages > 1 ) {
 			echo '<div class="tablenav"><div class="tablenav-pages">';
@@ -411,6 +428,7 @@ class OCRW_Admin {
 					<?php endif; ?>
 
 					<h3><?php esc_html_e( 'Requested changes', 'nimbleorder-change-requests' ); ?></h3>
+					<div class="ocrw-table-scroll" role="region" aria-label="<?php esc_attr_e( 'Requested change details', 'nimbleorder-change-requests' ); ?>" tabindex="0">
 					<table class="widefat striped ocrw-diff-table">
 						<thead><tr><th scope="col"><?php esc_html_e( 'Field', 'nimbleorder-change-requests' ); ?></th><th scope="col"><?php esc_html_e( 'Current value', 'nimbleorder-change-requests' ); ?></th><th scope="col"><?php esc_html_e( 'Proposed value', 'nimbleorder-change-requests' ); ?></th></tr></thead>
 						<tbody>
@@ -423,6 +441,7 @@ class OCRW_Admin {
 							<?php endforeach; ?>
 						</tbody>
 					</table>
+					</div>
 
 					<?php $customer_note = get_post_meta( $request_id, OCRW_Requests::META_CUSTOMER_NOTE, true ); ?>
 					<?php if ( '' !== trim( (string) $customer_note ) ) : ?>

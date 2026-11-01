@@ -1,5 +1,7 @@
 # NimbleOrder Change Requests for WooCommerce
 
+![NimbleOrder Change Requests for WooCommerce](release-assets/wordpress-org/nimbleorder-logo.png)
+
 Let customers request a delivery address or phone correction on an eligible paid order. A store manager reviews every request before WooCommerce order details change.
 
 ## What it does

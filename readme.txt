@@ -4,7 +4,7 @@ Tags: woocommerce, orders, address, customer-service, shipping
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,6 +78,11 @@ The plugin stores the current and proposed address fields, phone, customer messa
 3. Store settings control the request window, eligible statuses, customer links, and uninstall cleanup.
 
 == Changelog ==
+
+= 1.0.2 =
+* Added NimbleOrder branding and clearer layouts to the request queue and settings screens.
+* Improved keyboard focus, narrow-screen navigation, and horizontal table access.
+* Added refreshed WordPress.org icons, banners, and screenshots.
 
 = 1.0.1 =
 * Added the NimbleOrder brand prefix to the plugin name and slug.

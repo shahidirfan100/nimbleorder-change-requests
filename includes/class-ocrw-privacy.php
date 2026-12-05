@@ -31,8 +31,8 @@ class OCRW_Privacy {
 	 * @return array
 	 */
 	public function register_exporter( $exporters ) {
-		$exporters['order-change-request-for-woocommerce'] = array(
-			'exporter_friendly_name' => __( 'Order Change Request for WooCommerce', 'order-change-request-for-woocommerce' ),
+		$exporters['nimbleorder-change-requests'] = array(
+			'exporter_friendly_name' => __( 'NimbleOrder Change Requests for WooCommerce', 'nimbleorder-change-requests' ),
 			'callback'               => array( $this, 'export_personal_data' ),
 		);
 		return $exporters;
@@ -45,8 +45,8 @@ class OCRW_Privacy {
 	 * @return array
 	 */
 	public function register_eraser( $erasers ) {
-		$erasers['order-change-request-for-woocommerce'] = array(
-			'eraser_friendly_name' => __( 'Order Change Request for WooCommerce', 'order-change-request-for-woocommerce' ),
+		$erasers['nimbleorder-change-requests'] = array(
+			'eraser_friendly_name' => __( 'NimbleOrder Change Requests for WooCommerce', 'nimbleorder-change-requests' ),
 			'callback'             => array( $this, 'erase_personal_data' ),
 		);
 		return $erasers;
@@ -70,19 +70,19 @@ class OCRW_Privacy {
 			$labels     = OCRW_Requests::field_labels();
 			$fields     = array(
 				array(
-					'name'  => __( 'Order number', 'order-change-request-for-woocommerce' ),
+					'name'  => __( 'Order number', 'nimbleorder-change-requests' ),
 					'value' => $order ? $order->get_order_number() : $order_id,
 				),
 				array(
-					'name'  => __( 'Submitted', 'order-change-request-for-woocommerce' ),
+					'name'  => __( 'Submitted', 'nimbleorder-change-requests' ),
 					'value' => $request->post_date_gmt,
 				),
 				array(
-					'name'  => __( 'Request status', 'order-change-request-for-woocommerce' ),
+					'name'  => __( 'Request status', 'nimbleorder-change-requests' ),
 					'value' => get_post_meta( $request->ID, OCRW_Requests::META_STATE, true ),
 				),
 				array(
-					'name'  => __( 'Customer message', 'order-change-request-for-woocommerce' ),
+					'name'  => __( 'Customer message', 'nimbleorder-change-requests' ),
 					'value' => get_post_meta( $request->ID, OCRW_Requests::META_CUSTOMER_NOTE, true ),
 				),
 			);
@@ -92,7 +92,7 @@ class OCRW_Privacy {
 				$fields[] = array(
 					'name'  => sprintf(
 						/* translators: %s: Customer detail field label. */
-						__( '%s before request', 'order-change-request-for-woocommerce' ),
+						__( '%s before request', 'nimbleorder-change-requests' ),
 						$label
 					),
 					'value' => $previous,
@@ -100,7 +100,7 @@ class OCRW_Privacy {
 				$fields[] = array(
 					'name'  => sprintf(
 						/* translators: %s: Customer detail field label. */
-						__( '%s proposed', 'order-change-request-for-woocommerce' ),
+						__( '%s proposed', 'nimbleorder-change-requests' ),
 						$label
 					),
 					'value' => $value,
@@ -113,8 +113,8 @@ class OCRW_Privacy {
 					$fields[] = array(
 						'name'  => sprintf(
 							/* translators: %s: The source action for the saved message, such as a customer request or store decision. */
-							__( 'Store or customer message (%s)', 'order-change-request-for-woocommerce' ),
-							isset( $entry['action'] ) ? $entry['action'] : __( 'update', 'order-change-request-for-woocommerce' )
+							__( 'Store or customer message (%s)', 'nimbleorder-change-requests' ),
+							isset( $entry['action'] ) ? $entry['action'] : __( 'update', 'nimbleorder-change-requests' )
 						),
 						'value' => $entry['message'],
 					);
@@ -123,7 +123,7 @@ class OCRW_Privacy {
 
 			$data[] = array(
 				'group_id'    => 'order-change-request',
-				'group_label' => __( 'Order change requests', 'order-change-request-for-woocommerce' ),
+				'group_label' => __( 'Order change requests', 'nimbleorder-change-requests' ),
 				'item_id'     => 'ocrw-request-' . absint( $request->ID ),
 				'data'        => $fields,
 			);
@@ -205,8 +205,8 @@ class OCRW_Privacy {
 	 */
 	public function add_policy_content() {
 		if ( function_exists( 'wp_add_privacy_policy_content' ) ) {
-			$content = '<p>' . esc_html__( 'Order Change Request for WooCommerce stores customer-provided delivery address and phone changes, the customer message, the prior values, the merchant decision, and private audit notes against the WooCommerce order. It sends request and decision emails to the customer and new request notifications to the site administrator. The plugin does not send order data to an external service. Rate limiting uses a short-lived, one-way hash of the connection address; the raw address is not saved by the plugin. Site owners can export or erase request records using WordPress privacy tools.', 'order-change-request-for-woocommerce' ) . '</p>';
-			wp_add_privacy_policy_content( __( 'Order Change Request for WooCommerce', 'order-change-request-for-woocommerce' ), $content );
+			$content = '<p>' . esc_html__( 'NimbleOrder Change Requests for WooCommerce stores customer-provided delivery address and phone changes, the customer message, the prior values, the merchant decision, and private audit notes against the WooCommerce order. It sends request and decision emails to the customer and new request notifications to the site administrator. The plugin does not send order data to an external service. Rate limiting uses a short-lived, one-way hash of the connection address; the raw address is not saved by the plugin. Site owners can export or erase request records using WordPress privacy tools.', 'nimbleorder-change-requests' ) . '</p>';
+			wp_add_privacy_policy_content( __( 'NimbleOrder Change Requests for WooCommerce', 'nimbleorder-change-requests' ), $content );
 		}
 	}
 }

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="220" viewBox="0 0 1100 220" role="img" aria-labelledby="title">
+  <title id="title">NimbleOrder Change Requests for WooCommerce</title>
+  <g transform="translate(18 26) scale(1.3125)">
+    <rect width="128" height="128" rx="26" fill="#17324d"/>
+    <path d="M34 22h42l20 20v46a9 9 0 0 1-9 9H34a9 9 0 0 1-9-9V31a9 9 0 0 1 9-9Z" fill="#fff"/>
+    <path d="M76 22v15a6 6 0 0 0 6 6h14" fill="#d6dadd"/>
+    <path d="M40 51h36M40 62h29" fill="none" stroke="#c3c9cc" stroke-linecap="round" stroke-width="4"/>
+    <circle cx="87" cy="83" r="25" fill="#176c68"/>
+    <path d="m76 82 8 8 15-18" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  </g>
+  <text x="215" y="105" fill="#17324d" font-family="Segoe UI, Arial, sans-serif" font-size="76" font-weight="700">NimbleOrder</text>
+  <text x="218" y="164" fill="#176c68" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="1">CHANGE REQUESTS FOR WOOCOMMERCE</text>
+</svg>

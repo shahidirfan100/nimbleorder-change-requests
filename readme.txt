@@ -1,10 +1,10 @@
-=== Order Change Request for WooCommerce ===
+=== NimbleOrder Change Requests for WooCommerce ===
 Contributors: shahidirfan100
 Tags: woocommerce, orders, address, customer-service, shipping
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Give customers a safe way to request delivery address corrections on paid WooCom
 
 == Description ==
 
-Customers sometimes notice an apartment number, postcode, or phone number is wrong after paying. Order Change Request for WooCommerce gives them a signed, time-limited request link without exposing direct editing of paid orders.
+Customers sometimes notice an apartment number, postcode, or phone number is wrong after paying. NimbleOrder Change Requests for WooCommerce gives them a signed, time-limited request link without exposing direct editing of paid orders.
 
 The customer can propose shipping address and phone changes, then the store reviews the before-and-after values in WooCommerce. No order field changes until a manager approves the request.
 
@@ -41,7 +41,7 @@ Completed, cancelled, refunded, and failed orders are always closed. The order m
 == Installation ==
 
 1. Upload the plugin ZIP from **Plugins → Add New Plugin → Upload Plugin**.
-2. Install and activate **Order Change Request for WooCommerce**.
+2. Install and activate **NimbleOrder Change Requests for WooCommerce**.
 3. Open **WooCommerce → Order Change Request Settings** and review the eligibility and customer link settings.
 4. Review incoming requests in **WooCommerce → Order Change Requests**.
 
@@ -78,6 +78,16 @@ The plugin stores the current and proposed address fields, phone, customer messa
 3. Store settings control the request window, eligible statuses, customer links, and uninstall cleanup.
 
 == Changelog ==
+
+= 1.0.2 =
+* Added NimbleOrder branding and clearer layouts to the request queue and settings screens.
+* Improved keyboard focus, narrow-screen navigation, and horizontal table access.
+* Added refreshed WordPress.org icons, banners, and screenshots.
+
+= 1.0.1 =
+* Added the NimbleOrder brand prefix to the plugin name and slug.
+* Fixed settings saves for WooCommerce store managers.
+* Added WordPress Plugin Check to GitHub Actions.
 
 = 1.0.0 =
 * Initial release: signed customer requests, merchant approval queue, order audit notes, notifications, request locks, privacy tools, and HPOS support.

@@ -62,13 +62,14 @@ jobs:
           wp --path="$site" --context=cli plugin install woocommerce --version=11.1.2 --activate
           wp --path="$site" --context=cli option update woocommerce_coming_soon no
           wp --path="$site" --context=cli config set WP_ACCESSIBLE_HOSTS api.wordpress.org
+          if [[ "${{ matrix.php }}" == 8.4 ]]; then wp --path="$site" --context=cli plugin install plugin-check; fi
           wp --path="$site" --context=cli config set WP_HTTP_BLOCK_EXTERNAL true --raw
       - name: Activate, exercise, and deactivate
         run: |
           set -euo pipefail
           site="$RUNNER_TEMP/wp72"
           mkdir -p "$site/wp-content/plugins/$PLUGIN_SLUG"
-          rsync -a --exclude=/.git --exclude=/.github --exclude=/tests --exclude=/tools --exclude=/build --exclude=/dist --exclude=/wordpress-org-assets "$PLUGIN_DIR/" "$site/wp-content/plugins/$PLUGIN_SLUG/"
+          (cd "$PLUGIN_DIR" && cp -a -- order-change-request-for-woocommerce.php readme.txt LICENSE uninstall.php assets includes templates "$site/wp-content/plugins/$PLUGIN_SLUG/")
           wp --path="$site" --context=cli plugin activate "$PLUGIN_SLUG"
           wp --path="$site" --context=cli plugin is-active "$PLUGIN_SLUG"
           wp --path="$site" --context=cli post create --post_title='Compatibility fixture' --post_status=publish --porcelain
@@ -84,6 +85,11 @@ jobs:
           if wp --path="$site" --context=cli plugin is-active "$PLUGIN_SLUG"; then exit 1; fi
           log="$site/wp-content/debug.log"
           if [[ -f "$log" ]] && grep -Ei 'PHP (Fatal|Parse) error|Uncaught (Error|Exception)|wp-content/plugins/'"$PLUGIN_SLUG"'/' "$log"; then exit 1; fi
+      - name: Run WordPress Plugin Check
+        if: matrix.php == '8.4'
+        run: |
+          site="$RUNNER_TEMP/wp72"
+          wp --path="$site" --context=cli plugin check "$PLUGIN_SLUG" --require="$site/wp-content/plugins/plugin-check/cli.php" --categories=plugin_repo --ignore-warnings
       - name: Runtime logs
         if: failure()
         run: |

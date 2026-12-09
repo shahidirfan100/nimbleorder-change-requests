@@ -14,6 +14,12 @@ Give customers a safe way to request delivery address corrections on paid WooCom
 
 Customers sometimes notice an apartment number, postcode, or phone number is wrong after paying. NimbleOrder Change Requests for WooCommerce gives them a signed, time-limited request link without exposing direct editing of paid orders.
 
+= Video walkthrough =
+
+Review and approve a shipping address correction on a paid WooCommerce order.
+
+https://www.youtube.com/watch?v=6ndTLswAdO8
+
 The customer can propose shipping address and phone changes, then the store reviews the before-and-after values in WooCommerce. No order field changes until a manager approves the request.
 
 = Included =

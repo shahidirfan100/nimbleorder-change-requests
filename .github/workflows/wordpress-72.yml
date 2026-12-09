@@ -76,10 +76,10 @@ jobs:
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           curl -fsS --retry 10 --retry-connrefused --retry-delay 1 "$WP_ORIGIN/wp-login.php" -o /dev/null
-          curl -fsS "$WP_ORIGIN/" -o "$RUNNER_TEMP/wp72-home.html"
+          curl -fsS --retry 3 --retry-all-errors --max-time 8 "$WP_ORIGIN/" -o "$RUNNER_TEMP/wp72-home.html"
           grep -F 'Compatibility fixture' "$RUNNER_TEMP/wp72-home.html" > /dev/null
-          curl -fsS "$WP_ORIGIN/?rest_route=/" | php -r '$d=json_decode(stream_get_contents(STDIN),true); exit(isset($d["routes"]["/wp/v2/posts"])?0:1);'
-          wp --path="$site" --context=cli eval '$o=wc_create_order(); if (is_wp_error($o) || ! $o->get_id() || ! post_type_exists("ocrw_change_request") || is_post_type_viewable("ocrw_change_request") || ! has_action("admin_post_ocrw_submit_request")) { exit(1); }'
+          curl -fsS --retry 3 --retry-all-errors --max-time 8 "$WP_ORIGIN/?rest_route=/" | php -r '$d=json_decode(stream_get_contents(STDIN),true); exit(isset($d["routes"]["/wp/v2/posts"])?0:1);'
+          wp --path="$site" --context=cli eval '$o=wc_create_order(); if (is_wp_error($o) || ! $o->get_id() || ! post_type_exists("ocrw_change_request") || is_post_type_viewable("ocrw_change_request") || ! has_action("admin_post_ocrw_submit_request")) { exit(1); } $old=$o->get_shipping_city(); $r=\ShahidIrfan\OrderChangeRequest\OCRW_Requests::order_values($o); $r["shipping_city"]="Test City"; $id=\ShahidIrfan\OrderChangeRequest\OCRW_Requests::create_request($o,$r,"Synthetic address correction"); if (is_wp_error($id) || get_post_status($id) !== "private" || wc_get_order($o->get_id())->get_shipping_city() !== $old) { exit(1); }'
           wp --path="$site" --context=cli plugin deactivate "$PLUGIN_SLUG"
           if wp --path="$site" --context=cli plugin is-active "$PLUGIN_SLUG"; then exit 1; fi
           log="$site/wp-content/debug.log"

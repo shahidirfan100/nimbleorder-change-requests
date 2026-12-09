@@ -51,35 +51,37 @@ jobs:
           set -euo pipefail
           site="$RUNNER_TEMP/wp72"
           mkdir -p "$site"
-          wp --path="$site" core download --version=7.2 --locale=en_US
-          test "$(wp --path="$site" core version)" = 7.2
-          wp --path="$site" config create --dbname=wordpress --dbuser=wordpress --dbpass=ci-only-user --dbhost="127.0.0.1:$WP_DB_PORT"
-          wp --path="$site" config set WP_DEBUG true --raw
-          wp --path="$site" config set WP_DEBUG_LOG true --raw
-          wp --path="$site" config set WP_DEBUG_DISPLAY false --raw
-          wp --path="$site" config set DISABLE_WP_CRON true --raw
-          wp --path="$site" core install --url="$WP_ORIGIN" --title="Compatibility test" --admin_user=ci-admin --admin_password=ci-only-local-password --admin_email=ci@example.test --skip-email
-          wp --path="$site" plugin install woocommerce --version=11.1.2 --activate
-          wp --path="$site" config set WP_ACCESSIBLE_HOSTS api.wordpress.org
-          wp --path="$site" config set WP_HTTP_BLOCK_EXTERNAL true --raw
+          wp --path="$site" --context=cli core download --version=7.2 --locale=en_US
+          test "$(wp --path="$site" --context=cli core version)" = 7.2
+          wp --path="$site" --context=cli config create --dbname=wordpress --dbuser=wordpress --dbpass=ci-only-user --dbhost="127.0.0.1:$WP_DB_PORT"
+          wp --path="$site" --context=cli config set WP_DEBUG true --raw
+          wp --path="$site" --context=cli config set WP_DEBUG_LOG true --raw
+          wp --path="$site" --context=cli config set WP_DEBUG_DISPLAY false --raw
+          wp --path="$site" --context=cli config set DISABLE_WP_CRON true --raw
+          wp --path="$site" --context=cli core install --url="$WP_ORIGIN" --title="Compatibility test" --admin_user=ci-admin --admin_password=ci-only-local-password --admin_email=ci@example.test --skip-email
+          wp --path="$site" --context=cli plugin install woocommerce --version=11.1.2 --activate
+          wp --path="$site" --context=cli option update woocommerce_coming_soon no
+          wp --path="$site" --context=cli config set WP_ACCESSIBLE_HOSTS api.wordpress.org
+          wp --path="$site" --context=cli config set WP_HTTP_BLOCK_EXTERNAL true --raw
       - name: Activate, exercise, and deactivate
         run: |
           set -euo pipefail
           site="$RUNNER_TEMP/wp72"
           mkdir -p "$site/wp-content/plugins/$PLUGIN_SLUG"
           rsync -a --exclude=/.git --exclude=/.github --exclude=/tests --exclude=/tools --exclude=/build --exclude=/dist --exclude=/wordpress-org-assets "$PLUGIN_DIR/" "$site/wp-content/plugins/$PLUGIN_SLUG/"
-          wp --path="$site" plugin activate "$PLUGIN_SLUG" --debug=bootstrap
-          wp --path="$site" plugin is-active "$PLUGIN_SLUG"
-          wp --path="$site" post create --post_title='Compatibility fixture' --post_status=publish --porcelain
+          wp --path="$site" --context=cli plugin activate "$PLUGIN_SLUG"
+          wp --path="$site" --context=cli plugin is-active "$PLUGIN_SLUG"
+          wp --path="$site" --context=cli post create --post_title='Compatibility fixture' --post_status=publish --porcelain
           php -S "${WP_ORIGIN#http://}" -t "$site" > "$RUNNER_TEMP/wp72-server.log" 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           curl -fsS --retry 10 --retry-connrefused --retry-delay 1 "$WP_ORIGIN/wp-login.php" -o /dev/null
-          curl -fsS "$WP_ORIGIN/" | grep -F 'Compatibility fixture' > /dev/null
+          curl -fsS "$WP_ORIGIN/" -o "$RUNNER_TEMP/wp72-home.html"
+          grep -F 'Compatibility fixture' "$RUNNER_TEMP/wp72-home.html" > /dev/null
           curl -fsS "$WP_ORIGIN/?rest_route=/" | php -r '$d=json_decode(stream_get_contents(STDIN),true); exit(isset($d["routes"]["/wp/v2/posts"])?0:1);'
-          wp --path="$site" eval '$o=wc_create_order(); if (is_wp_error($o) || ! $o->get_id() || ! post_type_exists("ocrw_change_request") || is_post_type_viewable("ocrw_change_request") || ! has_action("admin_post_ocrw_submit_request")) { exit(1); }'
-          wp --path="$site" plugin deactivate "$PLUGIN_SLUG"
-          if wp --path="$site" plugin is-active "$PLUGIN_SLUG"; then exit 1; fi
+          wp --path="$site" --context=cli eval '$o=wc_create_order(); if (is_wp_error($o) || ! $o->get_id() || ! post_type_exists("ocrw_change_request") || is_post_type_viewable("ocrw_change_request") || ! has_action("admin_post_ocrw_submit_request")) { exit(1); }'
+          wp --path="$site" --context=cli plugin deactivate "$PLUGIN_SLUG"
+          if wp --path="$site" --context=cli plugin is-active "$PLUGIN_SLUG"; then exit 1; fi
           log="$site/wp-content/debug.log"
           if [[ -f "$log" ]] && grep -Ei 'PHP (Fatal|Parse) error|Uncaught (Error|Exception)|wp-content/plugins/'"$PLUGIN_SLUG"'/' "$log"; then exit 1; fi
       - name: Runtime logs

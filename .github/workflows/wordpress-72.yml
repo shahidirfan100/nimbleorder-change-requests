@@ -59,7 +59,8 @@ jobs:
           wp --path="$site" config set WP_DEBUG_DISPLAY false --raw
           wp --path="$site" config set DISABLE_WP_CRON true --raw
           wp --path="$site" core install --url="$WP_ORIGIN" --title="Compatibility test" --admin_user=ci-admin --admin_password=ci-only-local-password --admin_email=ci@example.test --skip-email
-          wp --path="$site" plugin install woocommerce --version=10.0.4 --activate
+          wp --path="$site" plugin install woocommerce --version=11.1.2 --activate
+          wp --path="$site" config set WP_ACCESSIBLE_HOSTS api.wordpress.org
           wp --path="$site" config set WP_HTTP_BLOCK_EXTERNAL true --raw
       - name: Activate, exercise, and deactivate
         run: |
@@ -67,7 +68,7 @@ jobs:
           site="$RUNNER_TEMP/wp72"
           mkdir -p "$site/wp-content/plugins/$PLUGIN_SLUG"
           rsync -a --exclude=/.git --exclude=/.github --exclude=/tests --exclude=/tools --exclude=/build --exclude=/dist --exclude=/wordpress-org-assets "$PLUGIN_DIR/" "$site/wp-content/plugins/$PLUGIN_SLUG/"
-          wp --path="$site" plugin activate "$PLUGIN_SLUG"
+          wp --path="$site" plugin activate "$PLUGIN_SLUG" --debug=bootstrap
           wp --path="$site" plugin is-active "$PLUGIN_SLUG"
           wp --path="$site" post create --post_title='Compatibility fixture' --post_status=publish --porcelain
           php -S "${WP_ORIGIN#http://}" -t "$site" > "$RUNNER_TEMP/wp72-server.log" 2>&1 &
